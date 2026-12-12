@@ -139,6 +139,10 @@ in
       # Fun
       "spotify"
       "calibre"
+
+      # AI
+      "claude"
+      "claude-code@latest"
     ];
   };
 
