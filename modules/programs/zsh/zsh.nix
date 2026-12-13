@@ -16,40 +16,12 @@
           {
             pkgs = wrapperPkgs;
             zdotdir = ./.;
-            runtimePkgs =
-              (with pkgs; [
-                # Utils
-                git
-                forgejo-cli # fj, the Forgejo client (like gh)
-                tealdeer
-                lazygit
-
-                # Media
-                curl
-                wget
-                ffmpeg
-
-                # Text
-                gnugrep
-
-                # Nav
-                tree
-                fd
-                fzf
-                zsh-fzf-tab
-                zoxide
-
-                # LSP / Lint / Format
-                shellcheck
-                shfmt
-              ])
-              ++ (with mypkgs; [
-                yazi
-                ripgrep
-                glow
-              ]);
+            runtimePkgs = import ../shell/_runtime-pkgs.nix { inherit pkgs mypkgs; } ++ [
+              pkgs.zsh-fzf-tab
+            ];
             # fj takes the host from a repo's git remote; this is the one it uses elsewhere (no -H).
             env.FJ_FALLBACK_HOST = "https://git.pururin.internal";
+            env.SHELL_COMMON = "${../shell/common.sh}";
             env.FZF_KEY_BINDINGS = "${pkgs.fzf}/share/fzf/key-bindings.zsh";
             env.ZSH_FZF_TAB_PLUGIN = "${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh";
             env.ZSH_SYNTAX_HIGHLIGHTING_PLUGIN = "${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh";
@@ -59,7 +31,7 @@
             {
               options.homebrew = lib.mkEnableOption "homebrew shell env";
               config.zshrc.content = lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
-                source ${config.zdotdir}/.darwin.sh
+                source ${../shell/darwin.sh}
                 ${lib.optionalString config.homebrew "_eval_brew"}
               '';
             }

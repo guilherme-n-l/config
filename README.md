@@ -5,6 +5,7 @@
 ```sh
 github:guilherme-n-l/config#neovim
 github:guilherme-n-l/config#zsh
+github:guilherme-n-l/config#bash # Feels like the zsh one
 github:guilherme-n-l/config#ripgrep
 github:guilherme-n-l/config#yazi
 github:guilherme-n-l/config#mpv
